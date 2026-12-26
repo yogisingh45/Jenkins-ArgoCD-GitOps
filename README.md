@@ -54,3 +54,4 @@ ArgoCD installed and configured in the Minikube cluster.
 
 
 
+# Jenkins-ArgoCD-GitOps

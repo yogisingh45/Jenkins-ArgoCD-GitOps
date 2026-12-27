@@ -4,8 +4,8 @@ pipeline {
 		nodejs 'NodeJS'
 	}
 	environment {
-		DOCKER_HUB_REPO = 'iquantc/iquant-app'
-		DOCKER_HUB_CREDENTIALS_ID = 'gitops-dockerhub'
+		DOCKER_HUB_REPO = 'yogiml/iquant-app'
+		DOCKER_HUB_CREDENTIALS_ID = 'dockerhubid'
 	}
 	stages {
 		stage('Checkout Github'){

@@ -31,8 +31,8 @@ pipeline {
 		}
 		stage('Trivy Scan'){
 			steps {
-				sh 'trivy image --severity HIGH,CRITICAL --no-progress --format table -o trivy-scan-report.txt ${DOCKER_HUB_REPO}:latest'
-				//sh 'trivy --severity HIGH,CRITICAL --skip-db-update --no-progress image --format table -o trivy-scan-report.txt ${DOCKER_HUB_REPO}:latest'
+				//sh 'trivy image --severity HIGH,CRITICAL --no-progress --format table -o trivy-scan-report.txt ${DOCKER_HUB_REPO}:latest'
+				sh 'trivy image --severity HIGH,CRITICAL --skip-db-update --no-progress --format table -o trivy-scan-report.txt ${DOCKER_HUB_REPO}:latest'
 			}
 		}
 		stage('Push Image to DockerHub'){
@@ -73,10 +73,10 @@ pipeline {
 
 	post {
 		success {
-			echo 'Build & Deploy completed succesfully!'
+			echo 'Build & Deploy completed succesfully!!!!'
 		}
 		failure {
-			echo 'Build & Deploy failed. Check logs.'
+			echo 'Build & Deploy failed. Check logs0000.'
 		}
 	}
 }

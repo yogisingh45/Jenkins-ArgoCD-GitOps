@@ -58,7 +58,7 @@ pipeline {
 		stage('Apply Kubernetes Manifests & Sync App with ArgoCD'){
 			steps {
 				script {
-					kubeconfig(credentialsId: 'kubeconfig', serverUrl: 'https://192.168.49.2:8443') {
+					kubeconfig(credentialsId: 'kubeconfig', serverUrl: 'https://127.0.0.1:32771') {
     						sh '''
 						argocd login 127.0.0.1:32029 --username admin --password $(kubectl get secret -n argocd argocd-initial-admin-secret -o jsonpath="{.data.password}" | base64 -d) --insecure
 						argocd app sync argocdjenkins
